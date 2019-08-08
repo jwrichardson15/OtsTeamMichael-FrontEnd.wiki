@@ -65,5 +65,20 @@ The property that distinguishes between "All Tickets" and "My Tickets" is `props
     * Obtains all of the statuses through an api call to `getStatuses`
     * Obtains all of the employee usernames through an api call to `getEmployees`
 * Column Header information is set
-    * 
-
+    * Check out [React-Table](https://www.npmjs.com/package/react-table) for more information on column header properties
+    * The filter methods of the Status, Category, and Assigned Employee columns are set to enable dropdown menus that filter by the categories, statuses, and employees obtained from api calls
+    * The last column (View/Edit) contains buttons 
+        * View button 
+            * On selection this calls the _viewModal function which will set the viewModal state to true, set the current ticket to the the one from the row the button was selected (more on this when `EditTicketModal` is described)
+        * Assign/Unassign buttons
+            * If the current user IS assigned to a ticket, that row will display an 'Unassign' button which on selection will call `_handleAssignment` which will make an api call to `updateTicket` removing the current user's name from the ticket
+            * If the current user IS NOT assigned to a ticket, that row will display an 'Assign' button which on selection will call `_handleAssignment` which will make an api call to `updateTicket` setting the current user's name to the ticket
+* Handling Editing functions are defined
+    * The following functions are passed to the `EditTicketModal` component and are called upon from that modal.
+        * **_handleSave** (parameter: ticket that was updated in the modal)
+            * Makes an api call to `updateTicket` to save the updated information in the database
+            * Updates the state of `tickets` so that all of the information displayed to the employee is current 
+        * **_handleCancel** (parameter: ticket that was updated in the modal)
+            * Returns the ticket without any changes back to the modal
+* What the component actually returns:
+    * `ReactTable` component where the rows are defined in the `tickets` state
