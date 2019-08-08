@@ -90,3 +90,11 @@ The `EditTicketModal` component is a modal that shows detailed information about
     * currentTicket: the ticket that was selected to view
     * show: bool whether modal should be open or not
     * hide: function that will change the viewModal state 
+    * onSave: function that will call _handleSave from `TicketsTable`
+    * user: the current user 
+* On initial opening of the modal, the user sees a form that displays the current information of the ticket. All of the form fields are disabled - they are view only. 
+* At the top of the screen is an edit icon. On selection of this button, all the form fields (except for user email address, employee username, and date created) become editable. Also, on selection of the edit button, save and cancel buttons take the place of the edit button. 
+* On save, the props.onSave function is called. 
+* On cancel, the information that was edited is reverted back to its original state
+
+## [Statistics.js](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/blob/develop/national_parks/src/components/common/statistics/Statistics.js)
