@@ -4,6 +4,8 @@ General overview of the project structure and components
 The `App` component shows a very broad overview of the general structure of our application pages.   
 All pages of this application show the `Header` component and pages are accessed via the `Routes` component. The entire application is surrounded by the `BrowserRouter` component from `react-router-dom` to enable routing.
 
+## [AuthenticationService.js](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/blob/develop/national_parks/src/services/AuthenticationService.js)
+
 ## [Header.js](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/blob/develop/national_parks/src/components/common/Header.js)
 The `Header` component is displayed on every page of the application. 
 * Utilizing the `AuthenticationService`, it determines whether a user is logged in or not
