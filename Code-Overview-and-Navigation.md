@@ -1,0 +1,1 @@
+General overview of the project structure and components
