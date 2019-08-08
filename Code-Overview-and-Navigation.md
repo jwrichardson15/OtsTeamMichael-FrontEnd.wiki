@@ -45,3 +45,25 @@ The `CreateTicket` component is a form that is used to submit maintenance reques
     * **Email address**: This is an input field for users to submit their email address. React-bootstrap handles checking whether it is a valid address or not
    * **Description**: This is a textarea input field
 * On submission of the form, the handleSubmit function ensures that a selection has been made for the Park and Category dropdown menus. If selection has not been made, the request to submit is denied and a StatusAlert is displayed. If both selections have been made, an api call is made that will create a new ticket with all of the entered information (createTicket)
+
+## [TicketTable.js](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/blob/develop/national_parks/src/components/common/tickets/TicketTable.js)
+The `TicketTable` component is used twice in this application - once for the "All Tickets" page and once for the "My Tickets" page. 
+* The "All Tickets" page displays all of the tickets for the park that the logged in employee works for
+* The "My Tickets" page displays all of the tickets that are assigned to the logged in employee    
+
+The property that distinguishes between "All Tickets" and "My Tickets" is `props.type`. If `props.type == 'park'` then information for the "All Tickets page is displayed. If `props.type == 'employee'` then information for the My Tickets page is displayed.
+
+* Whenever a new `props.type` is passed to the `TicketsTable` component, the useEffect() hook is called which completes the following
+    * Obtains the information of the currently logged-in employee (until this is achieved, 'loading' state is set to true)
+    * If `props.type == 'park'`
+        * Makes an api call to `getParkTickets` passing in the value of the logged in user's parkId.
+        * Set the result of the api call (which is all of the tickets with the user's parkID) to the `tickets` state
+    * If `props.type == 'employee'`
+        * Makes an api call to `getEmployeeTickets` passing in the value of the logged in user's username.
+        * Set the result of the api call (which is all of the tickets assigned to the user) to the `tickets` state
+    * Obtains all of the categories through an api call to `getCategories`
+    * Obtains all of the statuses through an api call to `getStatuses`
+    * Obtains all of the employee usernames through an api call to `getEmployees`
+* Column Header information is set
+    * 
+
