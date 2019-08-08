@@ -5,6 +5,9 @@ The `App` component shows a very broad overview of the general structure of our 
 All pages of this application show the `Header` component and pages are accessed via the `Routes` component. The entire application is surrounded by the `BrowserRouter` component from `react-router-dom` to enable routing.
 
 ## [AuthenticationService.js](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/blob/develop/national_parks/src/services/AuthenticationService.js)
+The `AuthenticationService` service handles reading and writing the user object and authentication token to and from browser storage.
+* Login state can be changed by calling the `login` and `logout` functions from within the `AuthenticationService`. These will update internal state. 
+* To use the `AuthenticationService`, it is best to subscribe to the `currentToken` and `currentUser` observables, to allow any state dependent on them to update with the `AuthenticationService` state. Good examples of this can be found in the `LoginHeader` component.
 
 ## [Header.js](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/blob/develop/national_parks/src/components/common/Header.js)
 The `Header` component is displayed on every page of the application. 
