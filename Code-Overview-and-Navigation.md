@@ -98,3 +98,11 @@ The `EditTicketModal` component is a modal that shows detailed information about
 * On cancel, the information that was edited is reverted back to its original state
 
 ## [Statistics.js](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/blob/develop/national_parks/src/components/common/statistics/Statistics.js)
+The `Statistics` component shows additional information about the page
+* On render, the following information is obtained via api calls - all categories (getCategories), all statuses (getStatuses), all parks (getParks). 
+    * Another api call is made to get all the tickets. Tickets are sorted by parkId and they are then sorted by the type of status and the type of category.
+    * This information is saved and is then used to fill the table and the doughnut chart
+* A dropdown menu is filled with information of the different park. By default, it is set to be the park of the current logged in user but can be changed to be any park. If the park value is changed, the information displayed is also updated.
+* A table shows all the tickets for the selected park separated by status
+* A doughnut chart shows all the tickets for the selected park separated by category
+* A history table (using ReactTable) shows all the previous tickets assigned to that park
