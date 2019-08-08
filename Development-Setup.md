@@ -1,4 +1,3 @@
-# Development Setup
 Installation instructions and a general how-to for this application
 
 ## Installation Instructions
