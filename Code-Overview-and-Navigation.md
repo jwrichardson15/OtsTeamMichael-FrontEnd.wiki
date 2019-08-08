@@ -82,3 +82,11 @@ The property that distinguishes between "All Tickets" and "My Tickets" is `props
             * Returns the ticket without any changes back to the modal
 * What the component actually returns:
     * `ReactTable` component where the rows are defined in the `tickets` state
+    * `EditTicketTable` component which is displayed when the `viewModal` state is set to true
+
+## [EditTicketModal.js](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/blob/develop/national_parks/src/components/common/tickets/EditTicketModal.js)
+The `EditTicketModal` component is a modal that shows detailed information about a selected ticket. This modal also enables user to edit the ticket's information.
+* Properties that are passed in to the EditTicketTable from the TicketsTable:
+    * currentTicket: the ticket that was selected to view
+    * show: bool whether modal should be open or not
+    * hide: function that will change the viewModal state 
