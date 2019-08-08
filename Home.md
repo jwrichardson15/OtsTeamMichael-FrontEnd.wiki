@@ -4,11 +4,11 @@
 **Project Advisor:** Michael McCrory
 ***
 
-
+## General Documentation
 | Documentation Link | Explanation        
 | ------------- |-------------| 
 | [Development Setup](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/wiki/Development-Setup)     | Installation instructions and a general how-to for this application | 
-| col 2 is      | centered      |  
-| zebra stripes | are neat      | 
+| [Code Overview and Navigation](https://github.com/jwrichardson15/OtsTeamMichael-FrontEnd/wiki/Code-Overview-and-Navigation)      | General overview of the project structure and components      |  
+***
 
-
+## Technical Documentation
